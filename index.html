@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HK Elite | Wear the Grind</title>
+  <meta name="description" content="HK Elite is a luxury Tanzanian streetwear brand from Dar es Salaam. Shop hoodies, baggy jeans, oversized tees, cargo pants, and jackets.">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #070707;
+      --surface: rgba(255, 255, 255, 0.075);
+      --surface-strong: rgba(255, 255, 255, 0.13);
+      --text: #f8f7f2;
+      --muted: #c8c2b4;
+      --line: rgba(246, 204, 92, 0.24);
+      --gold: #d6aa3d;
+      --gold-light: #ffe08a;
+      --ink: #0d0d0d;
+      --white: #ffffff;
+      --shadow: 0 26px 80px rgba(0, 0, 0, 0.48);
+      --radius: 8px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(214, 170, 61, 0.16), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.08), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.light {
+      --bg: #f7f2e7;
+      --surface: rgba(12, 12, 12, 0.07);
+      --surface-strong: rgba(12, 12, 12, 0.12);
+      --text: #111111;
+      --muted: #4d493f;
+      --line: rgba(55, 41, 8, 0.18);
+      --ink: #ffffff;
+      --shadow: 0 22px 54px rgba(35, 27, 8, 0.18);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2,
+    .hero-copy h1 {
+      line-height: 0.95;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 5vw, 4.7rem);
+      max-width: 780px;
+    }
+
+    .section-head p {
+      max-width: 390px;
+      color: var(--muted);
+    }
+
+    .glass {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    body.light .nav {
+      background: rgba(247, 242, 231, 0.78);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 142px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 950;
+      letter-spacing: 0;
+      background: linear-gradient(145deg, rgba(214, 170, 61, 0.23), rgba(255, 255, 255, 0.04));
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text {
+      color: var(--text);
+    }
+
+    .brand-tagline {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -9px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn,
+    .menu-toggle,
+    .close-cart,
+    .back-top {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover,
+    .menu-toggle:hover,
+    .close-cart:hover,
+    .back-top:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: var(--surface-strong);
+    }
+
+    .cart-button {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      min-width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #090909;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 122px 0 54px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy h1 {
+      margin: 14px 0 22px;
+      font-size: clamp(4rem, 12vw, 9.8rem);
+    }
+
+    .hero-copy h1 span {
+      color: transparent;
+      -webkit-text-stroke: 1.2px var(--gold-light);
+    }
+
+    .hero-copy p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid var(--gold);
+      padding: 13px 20px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      color: #090909;
+      box-shadow: 0 16px 42px rgba(214, 170, 61, 0.28);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-media {
+      min-height: 640px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 1.2s ease;
+      transform: scale(1.04);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide img {
+      height: 100%;
+      filter: saturate(0.92) contrast(1.08);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 7, 7, 0.86), transparent 45%), linear-gradient(0deg, rgba(7, 7, 7, 0.74), transparent 48%);
+    }
+
+    body.light .slide::after {
+      background: linear-gradient(90deg, rgba(247, 242, 231, 0.74), transparent 48%), linear-gradient(0deg, rgba(0, 0, 0, 0.2), transparent 52%);
+    }
+
+    .hero-stats {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      right: 22px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: var(--radius);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: clamp(1.3rem, 3vw, 2.3rem);
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .slider-controls {
+      position: absolute;
+      z-index: 5;
+      top: 22px;
+      right: 22px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      align-items: stretch;
+    }
+
+    .about-copy {
+      padding: 34px;
+      border-radius: var(--radius);
+    }
+
+    .about-copy h2 {
+      margin: 10px 0 18px;
+      font-size: clamp(2.2rem, 5vw, 4.9rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-image {
+      min-height: 540px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-image img {
+      height: 100%;
+    }
+
+    .collections-grid,
+    .product-grid,
+    .gallery-grid,
+    .choose-grid,
+    .testimonials-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .collections-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .collection-card {
+      min-height: 330px;
+      overflow: hidden;
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .collection-card img {
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.86), transparent 58%);
+    }
+
+    .collection-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .collection-card div {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+    }
+
+    .collection-card h3 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .collection-card span {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .shop-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--gold);
+      background: rgba(214, 170, 61, 0.18);
+      color: var(--gold-light);
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+    }
+
+    .product-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .product-image img {
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.07);
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .product-info h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .tag {
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .price {
+      color: var(--text);
+      font-size: 1.18rem;
+      font-weight: 950;
+      margin-bottom: 15px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1.25fr 0.75fr 1fr;
+      grid-auto-rows: 230px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: contrast(1.08);
+    }
+
+    .choose-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .choose-card,
+    .testimonial,
+    .contact-card,
+    .newsletter-box {
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .choose-card i {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .choose-card h3 {
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .choose-card p,
+    .testimonial p,
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stars {
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .testimonial footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    .newsletter {
+      padding: 58px 0;
+      background: linear-gradient(110deg, rgba(214, 170, 61, 0.2), rgba(255, 255, 255, 0.04));
+      border-block: 1px solid var(--line);
+    }
+
+    .newsletter-box {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .newsletter h2 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 13px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    textarea.field {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-message {
+      min-height: 22px;
+      margin-top: 10px;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 22px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .contact-item i {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--gold-light);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .cart-drawer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.25s ease;
+    }
+
+    .cart-drawer.open {
+      pointer-events: auto;
+    }
+
+    .cart-drawer.open::before {
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(430px, 100%);
+      height: 100%;
+      padding: 24px;
+      background: rgba(8, 8, 8, 0.9);
+      border-left: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform: translateX(105%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.light .cart-panel {
+      background: rgba(248, 242, 229, 0.94);
+    }
+
+    .cart-drawer.open .cart-panel {
+      transform: translateX(0);
+    }
+
+    .cart-head,
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-head h2 {
+      text-transform: uppercase;
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 12px;
+      overflow: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface);
+    }
+
+    .cart-item img {
+      height: 76px;
+    }
+
+    .cart-item h4 {
+      font-size: 0.92rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .cart-item p {
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    .remove-item {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .newsletter-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        min-height: 560px;
+      }
+
+      .collections-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .product-grid,
+      .choose-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 78px;
+        left: 14px;
+        right: 14px;
+        display: grid;
+        gap: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        background: rgba(7, 7, 7, 0.94);
+        transform: translateY(-18px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      }
+
+      body.light .nav-links {
+        background: rgba(248, 242, 229, 0.96);
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        padding: 14px;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-head,
+      .shop-tools,
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .hero {
+        padding-top: 110px;
+      }
+
+      .hero-media {
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .brand-text {
+        display: none;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(3.4rem, 22vw, 5.8rem);
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        padding: 14px;
+      }
+
+      .collections-grid,
+      .product-grid,
+      .choose-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-auto-rows: 260px;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .btn,
+      .field {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="HK Elite home">
+        <span class="brand-mark">HK</span>
+        <span class="brand-text">
+          <strong>HK Elite</strong>
+          <span class="brand-tagline">Wear the Grind</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#collections">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn cart-button" id="cartToggle" type="button" aria-label="Open shopping cart" title="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open mobile menu" title="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Dar es Salaam streetwear</span>
+          <h1>HK <span>Elite</span></h1>
+          <p>Luxury streetwear cut for the builders, movers, and late-night grinders of Tanzania. Oversized silhouettes, heavyweight comfort, and gold-standard detail.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#shop"><i class="fa-solid fa-bolt"></i> Shop Drop</a>
+            <a class="btn" href="#collections"><i class="fa-solid fa-layer-group"></i> View Collections</a>
+          </div>
+        </div>
+
+        <div class="hero-media reveal" aria-label="Streetwear models image slider">
+          <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=86" alt="Streetwear model in oversized fashion look">
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=86" alt="Fashion model wearing modern streetwear layers">
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=86" alt="Editorial fashion model in a premium outfit">
+          </div>
+          <div class="slider-controls">
+            <button class="icon-btn" id="prevSlide" type="button" aria-label="Previous slide" title="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="icon-btn" id="nextSlide" type="button" aria-label="Next slide" title="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat glass"><strong>255</strong><span>Tanzania coded</span></div>
+            <div class="stat glass"><strong>5</strong><span>Core collections</span></div>
+            <div class="stat glass"><strong>24h</strong><span>Dar delivery</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy glass reveal">
+          <span class="eyebrow">The house</span>
+          <h2>Made for the ones who move.</h2>
+          <p>HK Elite was born in Dar es Salaam for a generation turning hustle into identity. Every piece carries the brand mantra: Wear the Grind.</p>
+          <p>We blend international streetwear proportions with East African confidence, building staple pieces that feel premium at first touch and stay ready for city heat, night drives, shoots, and everyday pressure.</p>
+          <a class="btn primary" href="#contact"><i class="fa-solid fa-location-dot"></i> Dar es Salaam, Tanzania</a>
+        </div>
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1300&q=86" alt="Premium clothing rail with streetwear garments">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Featured collections</span>
+            <h2>Heavyweight essentials with a luxury street edge.</h2>
+          </div>
+          <p>Hoodies, baggy denim, oversized tees, cargo pants, and jackets made to hold shape and presence.</p>
+        </div>
+        <div class="collections-grid">
+          <article class="collection-card reveal">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=86" alt="Premium hoodie collection">
+            <div><span>01</span><h3>Hoodies</h3></div>
+          </article>
+          <article class="collection-card reveal">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=86" alt="Baggy jeans collection">
+            <div><span>02</span><h3>Baggy Jeans</h3></div>
+          </article>
+          <article class="collection-card reveal">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=86" alt="Oversized t-shirt collection">
+            <div><span>03</span><h3>T-Shirts</h3></div>
+          </article>
+          <article class="collection-card reveal">
+            <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=86" alt="Cargo pants collection">
+            <div><span>04</span><h3>Cargo Pants</h3></div>
+          </article>
+          <article class="collection-card reveal">
+            <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=86" alt="Streetwear jacket collection">
+            <div><span>05</span><h3>Jackets</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Shop HK Elite</span>
+            <h2>New season drop priced in TZS.</h2>
+          </div>
+          <p>Filter by category, add pieces to cart, and build a fit that speaks before you do.</p>
+        </div>
+        <div class="shop-tools reveal">
+          <div class="filters" aria-label="Product filters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="hoodies" type="button">Hoodies</button>
+            <button class="filter-btn" data-filter="jeans" type="button">Jeans</button>
+            <button class="filter-btn" data-filter="tees" type="button">T-Shirts</button>
+            <button class="filter-btn" data-filter="cargo" type="button">Cargo</button>
+            <button class="filter-btn" data-filter="jackets" type="button">Jackets</button>
+          </div>
+          <span class="eyebrow">Free Dar delivery over TZS 250,000</span>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Fashion gallery</span>
+            <h2>Editorial energy. Street-ready attitude.</h2>
+          </div>
+          <p>Visual cues for styling HK Elite across city walks, studio shoots, and weekend linkups.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=86" alt="Fashion portrait in dark styling"></figure>
+          <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=86" alt="Fashion model in city streetwear"></figure>
+          <figure class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=1000&q=86" alt="Modern clothing display for fashion brand"></figure>
+          <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=86" alt="Streetwear editorial model"></figure>
+          <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=86" alt="Fashion model wearing premium outfit"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Why choose us</span>
+            <h2>The grind deserves better fabric.</h2>
+          </div>
+        </div>
+        <div class="choose-grid">
+          <article class="choose-card glass reveal">
+            <i class="fa-solid fa-shirt"></i>
+            <h3>Premium weight</h3>
+            <p>Structured fabrics, clean finishing, and silhouettes that hold their shape.</p>
+          </article>
+          <article class="choose-card glass reveal">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Dar delivery</h3>
+            <p>Fast local delivery across Dar es Salaam with clear pickup coordination.</p>
+          </article>
+          <article class="choose-card glass reveal">
+            <i class="fa-solid fa-gem"></i>
+            <h3>Limited drops</h3>
+            <p>Small-batch pieces keep the look exclusive and intentional.</p>
+          </article>
+          <article class="choose-card glass reveal">
+            <i class="fa-solid fa-earth-africa"></i>
+            <h3>Tanzania first</h3>
+            <p>Global finish, local attitude, and a brand voice built around 255 culture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Customer testimonials</span>
+            <h2>Seen in the city.</h2>
+          </div>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial glass reveal">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>"The hoodie feels international. Heavy, clean, and easy to style with denim or cargos."</p>
+            <footer><span>Amani K.</span><span>Masaki</span></footer>
+          </article>
+          <article class="testimonial glass reveal">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>"HK Elite gives that premium street look without losing the Dar energy. Proper fit."</p>
+            <footer><span>Neema J.</span><span>Mikocheni</span></footer>
+          </article>
+          <article class="testimonial glass reveal">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>"The oversized tee is my weekly uniform now. Simple, sharp, and the branding hits right."</p>
+            <footer><span>Brian M.</span><span>Oysterbay</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-box glass reveal">
+        <div>
+          <span class="eyebrow">Private list</span>
+          <h2>Get early access to the next drop.</h2>
+        </div>
+        <form id="newsletterForm" novalidate>
+          <div class="form-row">
+            <input class="field" type="email" id="newsletterEmail" placeholder="Email address" aria-label="Email address">
+            <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Join</button>
+          </div>
+          <p class="form-message" id="newsletterMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Talk to HK Elite.</h2>
+          </div>
+          <p>For orders, styling requests, pop-ups, collaborations, and wholesale inquiries.</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-card glass reveal">
+            <h3>Dar es Salaam showroom line</h3>
+            <p>Message us and we will help you confirm sizing, stock, delivery, or pickup.</p>
+            <div class="contact-list">
+              <a class="contact-item" href="mailto:hustlerkid255@gmail.com"><i class="fa-solid fa-envelope"></i><span>hustlerkid255@gmail.com</span></a>
+              <a class="contact-item" href="tel:+255655178716"><i class="fa-solid fa-phone"></i><span>+255 655 178 716</span></a>
+              <span class="contact-item"><i class="fa-solid fa-map-pin"></i><span>Dar es Salaam, Tanzania</span></span>
+            </div>
+          </aside>
+          <form class="contact-form glass reveal" id="contactForm" novalidate>
+            <input class="field" type="text" id="name" placeholder="Your name" aria-label="Your name">
+            <input class="field" type="email" id="email" placeholder="Email address" aria-label="Email address">
+            <textarea class="field" id="message" placeholder="Tell us what you need" aria-label="Message"></textarea>
+            <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            <p class="form-message" id="contactMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="HK Elite home">
+        <span class="brand-mark">HK</span>
+        <span class="brand-text">
+          <strong>HK Elite</strong>
+          <span class="brand-tagline">Wear the Grind</span>
+        </span>
+      </a>
+      <p>&copy; 2026 HK Elite. Dar es Salaam, Tanzania.</p>
+      <div class="socials" aria-label="Social media links">
+        <a href="#" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-panel glass" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-head">
+        <h2 id="cartTitle">Your Cart</h2>
+        <button class="close-cart" id="closeCart" type="button" aria-label="Close cart" title="Close cart"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+        <strong>Total</strong>
+        <strong id="cartTotal">TZS 0</strong>
+      </div>
+      <a class="btn primary" href="https://wa.me/255655178716" target="_blank" rel="noreferrer"><i class="fa-brands fa-whatsapp"></i> Checkout on WhatsApp</a>
+    </div>
+  </aside>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Grind Heavy Hoodie",
+        category: "hoodies",
+        price: 165000,
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=86",
+        tag: "Heavyweight"
+      },
+      {
+        id: 2,
+        name: "Elite Baggy Denim",
+        category: "jeans",
+        price: 145000,
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=86",
+        tag: "Loose fit"
+      },
+      {
+        id: 3,
+        name: "255 Oversized Tee",
+        category: "tees",
+        price: 65000,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=86",
+        tag: "Core"
+      },
+      {
+        id: 4,
+        name: "Utility Cargo Pant",
+        category: "cargo",
+        price: 138000,
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=86",
+        tag: "Utility"
+      },
+      {
+        id: 5,
+        name: "Night Shift Jacket",
+        category: "jackets",
+        price: 220000,
+        image: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=86",
+        tag: "Limited"
+      },
+      {
+        id: 6,
+        name: "Gold Script Hoodie",
+        category: "hoodies",
+        price: 178000,
+        image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=86",
+        tag: "Signature"
+      },
+      {
+        id: 7,
+        name: "Box Logo Tee",
+        category: "tees",
+        price: 72000,
+        image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=86",
+        tag: "Logo"
+      },
+      {
+        id: 8,
+        name: "Elite Work Jacket",
+        category: "jackets",
+        price: 235000,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=86",
+        tag: "Premium"
+      }
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const navLinks = document.getElementById("navLinks");
+    const cart = [];
+
+    const formatPrice = value => `TZS ${value.toLocaleString("en-US")}`;
+
+    function renderProducts(filter = "all") {
+      const filtered = filter === "all" ? products : products.filter(product => product.category === filter);
+      productGrid.innerHTML = filtered.map(product => `
+        <article class="product-card glass reveal visible" data-category="${product.category}">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div class="product-info">
+            <div class="product-top">
+              <h3>${product.name}</h3>
+              <span class="tag">${product.tag}</span>
+            </div>
+            <p class="price">${formatPrice(product.price)}</p>
+            <button class="btn primary add-cart" type="button" data-id="${product.id}">
+              <i class="fa-solid fa-plus"></i> Add to Cart
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateCart() {
+      cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartTotal.textContent = formatPrice(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
+      cartItems.innerHTML = cart.length ? cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${formatPrice(item.price)} x ${item.qty}</p>
+          </div>
+          <button class="remove-item" type="button" data-id="${item.id}" aria-label="Remove ${item.name}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join("") : `<p class="form-message">Your cart is ready for the next drop.</p>`;
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCart();
+      openCart();
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("click", event => {
+      const addButton = event.target.closest(".add-cart");
+      const removeButton = event.target.closest(".remove-item");
+      const filterButton = event.target.closest(".filter-btn");
+      const navLink = event.target.closest(".nav-links a");
+
+      if (addButton) addToCart(Number(addButton.dataset.id));
+
+      if (removeButton) {
+        const index = cart.findIndex(item => item.id === Number(removeButton.dataset.id));
+        if (index > -1) cart.splice(index, 1);
+        updateCart();
+      }
+
+      if (filterButton) {
+        document.querySelectorAll(".filter-btn").forEach(button => button.classList.remove("active"));
+        filterButton.classList.add("active");
+        renderProducts(filterButton.dataset.filter);
+      }
+
+      if (navLink) navLinks.classList.remove("open");
+    });
+
+    document.getElementById("cartToggle").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    cartDrawer.addEventListener("click", event => {
+      if (event.target === cartDrawer) closeCart();
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", event => {
+      document.body.classList.toggle("light");
+      const icon = event.currentTarget.querySelector("i");
+      icon.className = document.body.classList.contains("light") ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    });
+
+    const slides = [...document.querySelectorAll(".slide")];
+    let slideIndex = 0;
+
+    function showSlide(index) {
+      slideIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, current) => slide.classList.toggle("active", current === slideIndex));
+    }
+
+    document.getElementById("nextSlide").addEventListener("click", () => showSlide(slideIndex + 1));
+    document.getElementById("prevSlide").addEventListener("click", () => showSlide(slideIndex - 1));
+    setInterval(() => showSlide(slideIndex + 1), 5200);
+
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 650);
+    });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach(item => observer.observe(item));
+
+    function isEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.getElementById("newsletterEmail").value.trim();
+      const message = document.getElementById("newsletterMessage");
+      message.textContent = isEmail(email) ? "You are on the private HK Elite drop list." : "Enter a valid email to join the list.";
+      if (isEmail(email)) event.currentTarget.reset();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const body = document.getElementById("message").value.trim();
+      const message = document.getElementById("contactMessage");
+      if (!name || !isEmail(email) || body.length < 8) {
+        message.textContent = "Please add your name, a valid email, and a clear message.";
+        return;
+      }
+      message.textContent = "Message ready. HK Elite will get back to you shortly.";
+      event.currentTarget.reset();
+    });
+
+    renderProducts();
+    updateCart();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
